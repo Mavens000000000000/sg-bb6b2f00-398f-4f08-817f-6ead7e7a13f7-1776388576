@@ -1,9 +1,9 @@
 ---
 title: Vendor Dashboard & Service Creation
-status: todo
+status: in_progress
 priority: high
 type: feature
-tags: [vendor, dashboard, services]
+tags: [vendor, services, inventory]
 created_by: agent
 created_at: 2026-04-17T00:52:44Z
 position: 2

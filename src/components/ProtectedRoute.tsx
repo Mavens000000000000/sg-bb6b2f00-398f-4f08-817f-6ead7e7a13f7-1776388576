@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { supabase } from "@/integrations/supabase/client";
-import type { Database } from "@/integrations/supabase/types";
 
-type UserRole = Database["public"]["Enums"]["user_role"];
+export type UserRole = "super_admin" | "vendor" | "agent" | "customer";
 
 interface ProtectedRouteProps {
   children: React.ReactNode;

@@ -31,7 +31,7 @@ export function useAuth() {
             .eq("id", session.user.id)
             .single();
 
-          setProfile(profileData);
+          setProfile(profileData as Profile | null);
         }
       } catch (error) {
         console.error("Error fetching user:", error);
@@ -53,7 +53,7 @@ export function useAuth() {
             .eq("id", session.user.id)
             .single();
 
-          setProfile(profileData);
+          setProfile(profileData as Profile | null);
         } else {
           setProfile(null);
         }

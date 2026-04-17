@@ -36,7 +36,7 @@ export function ProtectedRoute({
             .eq("id", session.user.id)
             .single();
 
-          if (!profile || !allowedRoles.includes(profile.role)) {
+          if (!profile || !allowedRoles.includes(profile.role as UserRole)) {
             router.push("/unauthorized");
             return;
           }

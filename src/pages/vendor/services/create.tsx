@@ -35,10 +35,10 @@ export default function CreateService() {
     title: "",
     description: "",
     price: "",
-    inventory_total: "",
-    inventory_remaining: "",
+    total_inventory: "",
+    available_inventory: "",
     category_id: "",
-    template_data: {} as Record<string, any>
+    service_details: {} as Record<string, any>
   });
 
   useEffect(() => {
@@ -57,13 +57,13 @@ export default function CreateService() {
   const handleCategoryChange = (categoryId: string) => {
     const category = categories.find(c => c.id === categoryId);
     setSelectedCategory(category || null);
-    setFormData(prev => ({ ...prev, category_id: categoryId, template_data: {} }));
+    setFormData(prev => ({ ...prev, category_id: categoryId, service_details: {} }));
   };
 
   const handleTemplateFieldChange = (fieldName: string, value: any) => {
     setFormData(prev => ({
       ...prev,
-      template_data: { ...prev.template_data, [fieldName]: value }
+      service_details: { ...prev.service_details, [fieldName]: value }
     }));
   };
 
@@ -80,7 +80,7 @@ export default function CreateService() {
         return;
       }
 
-      const inventory = parseInt(formData.inventory_total) || 0;
+      const inventory = parseInt(formData.total_inventory) || 0;
 
       const { error } = await supabase.from("services").insert({
         vendor_id: vendor.id,
@@ -88,9 +88,9 @@ export default function CreateService() {
         title: formData.title,
         description: formData.description,
         price: parseFloat(formData.price),
-        inventory_total: inventory,
-        inventory_remaining: inventory,
-        template_data: formData.template_data,
+        total_inventory: inventory,
+        available_inventory: inventory,
+        service_details: formData.service_details,
         status: "pending"
       });
 
@@ -118,7 +118,7 @@ export default function CreateService() {
           <div key={fieldName}>
             <Label>{label}</Label>
             <Input
-              value={formData.template_data[fieldName] || ""}
+              value={formData.service_details[fieldName] || ""}
               onChange={(e) => handleTemplateFieldChange(fieldName, e.target.value)}
               placeholder={`Enter ${label.toLowerCase()}`}
             />
@@ -132,7 +132,7 @@ export default function CreateService() {
             <Label>{label}</Label>
             <Input
               type="number"
-              value={formData.template_data[fieldName] || ""}
+              value={formData.service_details[fieldName] || ""}
               onChange={(e) => handleTemplateFieldChange(fieldName, e.target.value)}
               placeholder={`Enter ${label.toLowerCase()}`}
             />
@@ -146,7 +146,7 @@ export default function CreateService() {
             <Label>{label}</Label>
             <Input
               type="date"
-              value={formData.template_data[fieldName] || ""}
+              value={formData.service_details[fieldName] || ""}
               onChange={(e) => handleTemplateFieldChange(fieldName, e.target.value)}
             />
           </div>
@@ -158,7 +158,7 @@ export default function CreateService() {
           <div key={fieldName}>
             <Label>{label}</Label>
             <Select
-              value={formData.template_data[fieldName] || ""}
+              value={formData.service_details[fieldName] || ""}
               onValueChange={(value) => handleTemplateFieldChange(fieldName, value)}
             >
               <SelectTrigger>
@@ -255,11 +255,11 @@ export default function CreateService() {
                     <Label>Total Inventory *</Label>
                     <Input
                       type="number"
-                      value={formData.inventory_total}
+                      value={formData.total_inventory}
                       onChange={(e) => setFormData(prev => ({ 
                         ...prev, 
-                        inventory_total: e.target.value,
-                        inventory_remaining: e.target.value
+                        total_inventory: e.target.value,
+                        available_inventory: e.target.value
                       }))}
                       placeholder="e.g., 50 seats"
                       required

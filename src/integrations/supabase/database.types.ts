@@ -273,6 +273,7 @@ export type Database = {
           rating: number | null
           service_details: Json
           start_date: string | null
+          status: string | null
           title: string
           total_inventory: number
           total_reviews: number | null
@@ -291,6 +292,7 @@ export type Database = {
           rating?: number | null
           service_details?: Json
           start_date?: string | null
+          status?: string | null
           title: string
           total_inventory?: number
           total_reviews?: number | null
@@ -309,6 +311,7 @@ export type Database = {
           rating?: number | null
           service_details?: Json
           start_date?: string | null
+          status?: string | null
           title?: string
           total_inventory?: number
           total_reviews?: number | null

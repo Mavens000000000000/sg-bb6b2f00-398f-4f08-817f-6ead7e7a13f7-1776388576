@@ -214,7 +214,7 @@ export default function VendorDashboard() {
                       <div>
                         <h3 className="font-semibold text-brand-primary">{service.title}</h3>
                         <p className="text-sm text-gray-600">
-                          ${service.price} • {service.inventory_total || 0} total inventory
+                          ${service.price} • {service.total_inventory || 0} total inventory
                         </p>
                       </div>
                       <div className="flex items-center space-x-2">

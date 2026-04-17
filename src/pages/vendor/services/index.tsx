@@ -18,8 +18,8 @@ interface Service {
   title: string;
   description: string;
   price: number;
-  inventory_total: number;
-  inventory_remaining: number;
+  total_inventory: number;
+  available_inventory: number;
   status: string;
   category: { name: string };
   created_at: string;
@@ -220,7 +220,7 @@ export default function VendorServices() {
                           <div>
                             <span className="text-gray-500">Inventory:</span>
                             <span className="ml-2 font-medium">
-                              {service.inventory_remaining} / {service.inventory_total} remaining
+                              {service.available_inventory} / {service.total_inventory} remaining
                             </span>
                           </div>
                         </div>

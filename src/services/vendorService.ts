@@ -29,7 +29,7 @@ export async function getOrCreateVendor(userId: string): Promise<Vendor | null> 
       user_id: userId,
       business_name: profile.full_name || "New Vendor",
       is_verified: false,
-      status: "pending"
+      verification_status: "pending"
     };
 
     const { data: newVendor, error } = await supabase

@@ -1,12 +1,26 @@
-import React from 'react'
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { Hero } from "@/components/Hero";
+import { ServiceCategories } from "@/components/ServiceCategories";
+import { TrustSection } from "@/components/TrustSection";
+import { SEO } from "@/components/SEO";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background flex items-center justify-center">
-      <div className="text-center space-y-4">
-        <h1 className="text-4xl font-bold text-foreground">Hello World</h1>
-        <p className="text-lg text-muted-foreground">This is going to be your softgen app, start by describing your project.</p>
+    <>
+      <SEO 
+        title="MavensFLY Travel & Tours - Your Trusted Travel Marketplace"
+        description="Discover verified flights, Umrah packages, hotels, tours, and more from trusted providers. Book with confidence on MavensFLY."
+      />
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        <main className="flex-1">
+          <Hero />
+          <ServiceCategories />
+          <TrustSection />
+        </main>
+        <Footer />
       </div>
-    </main>
-  )
+    </>
+  );
 }

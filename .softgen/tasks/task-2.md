@@ -1,6 +1,6 @@
 ---
 title: Vendor Dashboard & Service Creation
-status: in_progress
+status: done
 priority: high
 type: feature
 tags: [vendor, services, inventory]
@@ -13,10 +13,10 @@ position: 2
 Vendors need a clean dashboard to create and manage their services. Services follow structured templates per category. Vendors can set title, price, inventory, dates, and category-specific details. All services display under MavensFLY brand on frontend (vendor identity hidden).
 
 ## Checklist
-- [ ] Create vendor dashboard layout with sidebar navigation (My Services, Create Service, Analytics, Settings)
-- [ ] Create service creation form with category selection dropdown
-- [ ] Build dynamic form fields based on selected category template (flights: seats, dates, route | Umrah: duration, inclusions, dates)
-- [ ] Add inventory management interface (total inventory, remaining, sold)
-- [ ] Create services list page showing vendor's own services with edit/delete actions
-- [ ] Add service status toggle (active/inactive/pending approval)
-- [ ] Show approval status badge and admin feedback
+- [x] Create vendor dashboard layout with sidebar navigation (My Services, Create Service, Analytics, Settings)
+- [x] Create service creation form with category selection dropdown
+- [x] Build dynamic form fields based on selected category template (flights: seats, dates, route | Umrah: duration, inclusions, dates)
+- [x] Add inventory management interface (total inventory, remaining, sold)
+- [x] Create services list page showing vendor's own services with edit/delete actions
+- [x] Add service status toggle (active/inactive/pending approval)
+- [x] Show approval status badge and admin feedback
